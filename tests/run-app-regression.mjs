@@ -176,7 +176,7 @@ ok('car card: plate sits on the name line, odometer on the expiry line; name at 
   const cx = e => { const r = e.getBoundingClientRect(); return r.left + r.width / 2; }, ic = document.querySelector('.hm-exp__ic'), arrow = document.querySelector('.hm-switch .mc-iconbtn'), txt = exp.querySelector('span:not(.hm-exp__ic)');
   const startEdge = e => (document.documentElement.dir === 'rtl' ? e.getBoundingClientRect().right : e.getBoundingClientRect().left);
   return Math.abs(mid(plate) - mid(name)) <= 2 && Math.abs(mid(odo) - mid(exp)) <= 2 && Math.abs(cx(ic) - cx(arrow)) <= 1 && Math.abs(startEdge(txt) - startEdge(name)) <= 1 && getComputedStyle(name).fontSize === getComputedStyle(document.documentElement).getPropertyValue('--fs-title').trim(); }));
-ok('car card: "expires" line comes from the ownership document', await p.evaluate(() => /14 مارس 2027/.test(document.querySelector('.hm-exp').textContent)));
+ok('car card: "expires" line comes from the ownership document, date as 2027/03/14', await p.evaluate(() => document.querySelector('.hm-exp b bdi[dir=ltr]').textContent === '2027/03/14'));
 await p.click('.hm-docs [data-car=doc-open]'); await p.waitForTimeout(350);
 ok('viewer: image, expiry and a pencil in the header (no delete there)', await p.evaluate(() => { const sc = document.querySelector('.mc-scrim'); return !!sc.querySelector('.cd-doc-full') && !!sc.querySelector('.mc-sheet__head #dv-edit') && !sc.querySelector('#dv-del') && /2027/.test(sc.textContent); }));
 await p.click('#dv-edit'); await p.waitForTimeout(350);
