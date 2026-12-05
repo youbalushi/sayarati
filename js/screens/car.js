@@ -82,7 +82,8 @@ export function carHero(ctx, V) {
   const own = docs(ctx, V.id).find(d => d.type === 'registration'), st = own && own.expiry ? docStatus(own) : null;
   const cars = S.vehicles.map(c => ({ label: vehTitle(c), sub: [c.year, c.plate ? `<span class="mc-num">${esc(c.plate)}</span>` : ''].filter(Boolean).join(' · '), icon: 'car', action: 'hm-car', value: c.id, checked: c.id === S.cur }));
   return `<section class="mc-card mc-card--flush hm-hero" aria-label="${title}">
-    <div class="cd-photo${img ? (isArt ? ' is-art' : '') : ' is-empty'}" role="img" aria-label="${title}">${img || `${icon('car')}<span class="mc-small">${t('car.noPhoto')}</span>`}${S.vehicles.length > 1 ? carDots(S) : ''}</div>
+    <div class="cd-photo${img ? (isArt ? ' is-art' : '') : ' is-empty'}" role="img" aria-label="${title}">${img || `${icon('car')}<span class="mc-small">${t('car.noPhoto')}</span>`}</div>
+    ${S.vehicles.length > 1 ? carDots(S) : ''}
     <div class="hm-id">
       <div class="hm-id__name">
         <div class="hm-switch">${menu({ id: 'hm-cars', label: t('home.switchCarLabel'), triggerIcon: 'chevron-down', items: [...cars, { sep: true }, { label: t('home.addCar'), icon: 'plus', action: 'hm-addcar' }] })}</div>

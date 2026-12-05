@@ -42,8 +42,8 @@ a.hm-empty-row{display:block;text-decoration:none;color:inherit}
   .hm-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--space-6);padding-block:var(--space-6)}
   .hm-col>section:first-child .mc-section-head{margin-block-start:0}
 }
-/* position dots over the bottom of the photo (2+ cars); a translucent pill keeps them visible on any photo colour */
-.hm-dots{position:absolute;inset-inline:0;margin-inline:auto;width:max-content;bottom:var(--space-2);display:flex;gap:6px;padding:5px 8px;border-radius:var(--radius-full);background:rgb(0 0 0 / .32);pointer-events:none;z-index:1}
-.hm-dot{width:6px;height:6px;border-radius:var(--radius-full);background:rgb(255 255 255 / .6);transition:width .2s ease}
-.hm-dot.is-on{width:16px;background:#fff}
+/* position dots (2+ cars): their own row between the photo and the name, so they cover neither */
+.hm-dots{display:flex;justify-content:center;gap:6px;padding-block:var(--space-3) 0;margin-block-end:calc(var(--space-2) * -1)}
+.hm-dot{width:6px;height:6px;border-radius:var(--radius-full);background:var(--color-border-strong);transition:width .2s ease}
+.hm-dot.is-on{width:16px;background:var(--color-primary)}
 @media (prefers-reduced-motion:reduce){.hm-dot{transition:none}}
