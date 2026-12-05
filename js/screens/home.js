@@ -69,6 +69,7 @@ export function renderHome(ctx) {
 let bound = false;
 export function initHome(ctx) {
   if (bound) return; bound = true;
+  bindSwipe(ctx);
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-home]'); if (!b) return;
     if (b.dataset.home === 'switch') openSwitcher(ctx); // other screens' app bar
@@ -82,6 +83,50 @@ export function initHome(ctx) {
     else if (action === 'hm-lang') setLang(value);
   });
 }
+/* ---------- swipe the car card to the next / previous car ----------
+   Follows the reading direction: in Arabic a swipe to the right shows the next car, in English to the left.
+   Only clearly horizontal drags count, so vertical scrolling is untouched; at the first/last car the card springs back. */
+function bindSwipe(ctx) {
+  const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let g = null, swallowClick = false;
+  const card = () => document.querySelector('#main .hm-hero');
+  document.addEventListener('pointerdown', e => {
+    const el = e.target.closest('.hm-hero');
+    if (!el || !e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0) || e.target.closest('.hm-switch, .mc-menu, button, a, input')) return;
+    if (ctx.S.vehicles.length < 2) return;
+    g = { el, id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, dx: 0, on: false };
+  });
+  document.addEventListener('pointermove', e => {
+    if (!g || e.pointerId !== g.id) return;
+    const dx = e.clientX - g.x, dy = e.clientY - g.y;
+    if (!g.on) {
+      if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { g = null; return; } // a vertical scroll
+      if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+      g.on = true; try { g.el.setPointerCapture(g.id); } catch (_) {} g.el.style.transition = 'none';
+    }
+    const step = stepFor(dx), edge = !neighbour(ctx, step);
+    g.dx = edge ? dx * 0.3 : dx; // resistance at the first / last car
+    g.el.style.transform = `translateX(${g.dx}px)`;
+  });
+  const end = e => {
+    if (!g || e.pointerId !== g.id) return;
+    const { el, dx, on } = g, v = Math.abs(dx) / Math.max(1, e.timeStamp - g.t); g = null;
+    if (!on) return;
+    swallowClick = true; setTimeout(() => { swallowClick = false; }, 0);
+    const w = el.offsetWidth, step = stepFor(dx), next = neighbour(ctx, step);
+    const go = e.type === 'pointerup' && next && (Math.abs(dx) > w * 0.25 || (v > 0.5 && Math.abs(dx) > 30));
+    if (!go) { el.style.transition = reduce() ? 'none' : 'transform .2s ease-out'; el.style.transform = ''; return; }
+    const out = () => { ctx.selectCar(next.id); const n = card(); if (n && !reduce()) n.animate([{ transform: `translateX(${-Math.sign(dx) * w * 0.35}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 220, easing: 'ease-out' }); };
+    if (reduce()) { out(); return; }
+    el.style.transition = 'transform .16s ease-in, opacity .16s ease-in'; el.style.transform = `translateX(${Math.sign(dx) * w}px)`; el.style.opacity = '0';
+    setTimeout(out, 160);
+  };
+  document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
+  document.addEventListener('click', e => { if (swallowClick && e.target.closest('.hm-hero')) { e.stopPropagation(); e.preventDefault(); } }, true);
+}
+const stepFor = dx => (dx > 0) === (document.documentElement.dir === 'rtl') ? 1 : -1;
+const neighbour = (ctx, step) => { const vs = ctx.S.vehicles, i = vs.findIndex(c => c.id === ctx.S.cur); return vs[i + step] || null; };
+
 function openSwitcher(ctx) {
   const { S } = ctx;
   const body = `<div class="mc-list">${S.vehicles.map(V => listItem({

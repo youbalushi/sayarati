@@ -113,7 +113,7 @@ export const STRINGS = {
       viewOptions: 'خيارات', settings: 'الإعدادات', noPhoto: 'لا توجد صورة', liter: 'لتر',
       docs: 'مستندات السيارة', ownership: 'ملكية السيارة', insurance: 'وثائق التأمين', otherDocs: 'مستندات أخرى', view: 'عرض', add: 'إضافة',
       docs1: 'مستند واحد', docs2: 'مستندان', docsFew: '{n} مستندات', docsMany: '{n} مستندًا',
-      expiresOn: 'تنتهي في: {d}', switchCarLabel: 'تبديل السيارة', editCar: 'تعديل السيارة'
+      expiresOn: 'تنتهي في: {d}', carOf: 'السيارة {i} من {n}', switchCarLabel: 'تبديل السيارة', editCar: 'تعديل السيارة'
     },
     maint: {
       title: 'الصيانة', add: 'إضافة صيانة', total: 'مصروف الصيانة', since: 'منذ البداية', last: 'آخر صيانة',
@@ -232,7 +232,7 @@ export const STRINGS = {
       viewOptions: 'Options', settings: 'Settings', noPhoto: 'No photo', liter: 'L',
       docs: 'Car documents', ownership: 'Ownership (Mulkiya)', insurance: 'Insurance documents', otherDocs: 'Other documents', view: 'View', add: 'Add',
       docs1: '1 document', docs2: '2 documents', docsFew: '{n} documents', docsMany: '{n} documents',
-      expiresOn: 'Expires: {d}', switchCarLabel: 'Switch car', editCar: 'Edit car'
+      expiresOn: 'Expires: {d}', carOf: 'Car {i} of {n}', switchCarLabel: 'Switch car', editCar: 'Edit car'
     },
     maint: {
       title: 'Maintenance', add: 'Add service', total: 'Maintenance spend', since: 'All time', last: 'Last service',

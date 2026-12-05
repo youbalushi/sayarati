@@ -124,6 +124,14 @@ await p.click('[data-mc-menu=hm-cars]'); await p.waitForTimeout(150);
 const cars = await p.$$eval('#hm-cars [data-action=hm-car]', els => els.map(e => e.getAttribute('aria-checked')));
 await p.click('#hm-cars [data-action=hm-car][aria-checked=false]'); await p.waitForTimeout(400);
 ok('home: arrow menu lists all cars (current checked) + add, and switches', cars.length === 2 && cars.filter(x => x === 'true').length === 1 && (await p.textContent('.hm-car__name')).includes('Camry'), JSON.stringify(cars));
+// swipe the card: in Arabic a drag to the right shows the next car; a short drag does nothing; dots follow
+const dragCard = async dx => { const bx = await p.locator('.hm-hero .cd-photo').boundingBox(), x = bx.x + bx.width / 2, y = bx.y + bx.height / 2;
+  await p.mouse.move(x, y); await p.mouse.down(); for (let i = 1; i <= 8; i++) { await p.mouse.move(x + dx * i / 8, y); await p.waitForTimeout(16); } await p.mouse.up(); await p.waitForTimeout(450); };
+ok('swipe: dots show 2 cars, the first on', await p.evaluate(() => document.querySelectorAll('.hm-dot').length === 2 && document.querySelector('.hm-dot').classList.contains('is-on')));
+await dragCard(-170); ok('swipe: “previous” at the first car springs back', (await p.textContent('.hm-car__name')).includes('Camry') && await p.evaluate(() => !document.querySelector('.hm-hero').style.transform));
+await dragCard(40); ok('swipe: a short drag does nothing', (await p.textContent('.hm-car__name')).includes('Camry'));
+await dragCard(170); ok('swipe (RTL): drag right → next car, second dot on', (await p.textContent('.hm-car__name')).includes('Patrol') && await p.evaluate(() => document.querySelectorAll('.hm-dot')[1].classList.contains('is-on')));
+await dragCard(-170); ok('swipe (RTL): drag left → previous car', (await p.textContent('.hm-car__name')).includes('Camry'));
 // FAB → add picker
 await p.click('#nav-bottom [data-act=fab]'); await p.waitForTimeout(250);
 ok('home: + opens the add picker', await p.isVisible('.en-types')); await p.keyboard.press('Escape'); await p.waitForTimeout(250);

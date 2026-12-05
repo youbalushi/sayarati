@@ -8,7 +8,7 @@
 
 /* Car card: photo, name + year with the car-switch arrow, registration expiry;
    plate + odometer small and grey on the opposite side. Reuses .cd-photo from car.css. */
-.hm-hero{overflow:visible}
+.hm-hero{overflow:visible;touch-action:pan-y} /* pan-y: horizontal drags swipe between cars (home.js), vertical scrolling stays with the page */
 .hm-hero .cd-photo{border-radius:var(--radius-lg) var(--radius-lg) 0 0}
 .hm-id{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--space-3);row-gap:var(--space-1);padding:var(--space-4)}
 /* row 1: arrow · name · year | plate — row 2: expiry | odometer (each row shares one line) */
@@ -42,3 +42,8 @@ a.hm-empty-row{display:block;text-decoration:none;color:inherit}
   .hm-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--space-6);padding-block:var(--space-6)}
   .hm-col>section:first-child .mc-section-head{margin-block-start:0}
 }
+/* position dots over the bottom of the photo (2+ cars); a translucent pill keeps them visible on any photo colour */
+.hm-dots{position:absolute;inset-inline:0;margin-inline:auto;width:max-content;bottom:var(--space-2);display:flex;gap:6px;padding:5px 8px;border-radius:var(--radius-full);background:rgb(0 0 0 / .32);pointer-events:none;z-index:1}
+.hm-dot{width:6px;height:6px;border-radius:var(--radius-full);background:rgb(255 255 255 / .6);transition:width .2s ease}
+.hm-dot.is-on{width:16px;background:#fff}
+@media (prefers-reduced-motion:reduce){.hm-dot{transition:none}}

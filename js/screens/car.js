@@ -74,12 +74,15 @@ export async function imageToDataURL(file, max, quality, { trim = false } = {}) 
 /* ---------- Home: car card ----------
    photo (editing lives in Settings → Vehicles), then name + year with a small arrow to switch car, registration expiry
    (from the ownership document) on the start side; plate + odometer, small and grey, on the end side. */
+/* position dots (2+ cars): which car is shown; swipe the card to move (home.js) */
+const carDots = S => { const i = S.vehicles.findIndex(c => c.id === S.cur) + 1, n = S.vehicles.length;
+  return `<div class="hm-dots" aria-hidden="true" title="${esc(t('home.carOf').replace('{i}', i).replace('{n}', n))}">${S.vehicles.map(c => `<span class="hm-dot${c.id === S.cur ? ' is-on' : ''}"></span>`).join('')}</div>`; };
 export function carHero(ctx, V) {
   const { S } = ctx, img = vehImage(V), isArt = !safeImg(V.photo) && !!img, title = esc(vehTitle(V)), odo = ctx.curOdo(V.id);
   const own = docs(ctx, V.id).find(d => d.type === 'registration'), st = own && own.expiry ? docStatus(own) : null;
   const cars = S.vehicles.map(c => ({ label: vehTitle(c), sub: [c.year, c.plate ? `<span class="mc-num">${esc(c.plate)}</span>` : ''].filter(Boolean).join(' · '), icon: 'car', action: 'hm-car', value: c.id, checked: c.id === S.cur }));
   return `<section class="mc-card mc-card--flush hm-hero" aria-label="${title}">
-    <div class="cd-photo${img ? (isArt ? ' is-art' : '') : ' is-empty'}" role="img" aria-label="${title}">${img || `${icon('car')}<span class="mc-small">${t('car.noPhoto')}</span>`}</div>
+    <div class="cd-photo${img ? (isArt ? ' is-art' : '') : ' is-empty'}" role="img" aria-label="${title}">${img || `${icon('car')}<span class="mc-small">${t('car.noPhoto')}</span>`}${S.vehicles.length > 1 ? carDots(S) : ''}</div>
     <div class="hm-id">
       <div class="hm-id__name">
         <div class="hm-switch">${menu({ id: 'hm-cars', label: t('home.switchCarLabel'), triggerIcon: 'chevron-down', items: [...cars, { sep: true }, { label: t('home.addCar'), icon: 'plus', action: 'hm-addcar' }] })}</div>
