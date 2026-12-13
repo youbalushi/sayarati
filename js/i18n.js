@@ -52,7 +52,7 @@ export const STRINGS = {
       shared: 'تم — تأكد أنك اخترت Google Drive', downloaded: 'نُزّلت النسخة — ارفعها إلى Google Drive', exported: 'تم التصدير', demoAdded: 'أُضيفت سيارة نموذجية — احذفها من الإعدادات متى شئت',
       install: 'تثبيت التطبيق', installBtn: 'ثبّت سيارتي على الشاشة الرئيسية', installIos: 'في Safari: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».',
       installOther: 'من قائمة المتصفح (⋮) اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».', installed: 'تم تثبيت سيارتي',
-      privacy: 'سيارتي — كل تفاصيل سيارتك في مكان واحد. بياناتك محفوظة على جهازك فقط، ولا تُرسل لأي خادم.', backupTitle: 'نسخة سيارتي'
+      privacy: 'سيارتي — كل تفاصيل سيارتك في مكان واحد. بياناتك محفوظة على جهازك فقط، ولا تُرسل لأي خادم.', backupTitle: 'نسخة سيارتي', devBy: 'تطوير يوسف البلوشي', version: 'الإصدار'
     },
     rem: {
       addTitle: 'تذكير جديد', editTitle: 'تعديل التذكير', type: 'نوع التذكير', title: 'العنوان', titlePh: 'مثال: تغيير زيت المحرك', vehicle: 'السيارة',
@@ -171,7 +171,7 @@ export const STRINGS = {
       shared: 'Done — make sure you chose Google Drive', downloaded: 'Backup downloaded — upload it to Google Drive', exported: 'Exported', demoAdded: 'Sample car added — delete it from Settings any time',
       install: 'Install the app', installBtn: 'Install My Car on your home screen', installIos: 'In Safari, tap Share, then “Add to Home Screen”.',
       installOther: 'From the browser menu (⋮) choose “Install app” or “Add to Home screen”.', installed: 'My Car installed',
-      privacy: 'My Car — everything about your car in one place. Your data stays on this device and is never sent to a server.', backupTitle: 'My Car backup'
+      privacy: 'My Car — everything about your car in one place. Your data stays on this device and is never sent to a server.', backupTitle: 'My Car backup', devBy: 'Developed by Yousuf Al Balushi', version: 'Version'
     },
     rem: {
       addTitle: 'New reminder', editTitle: 'Edit reminder', type: 'Reminder type', title: 'Title', titlePh: 'e.g. Engine oil change', vehicle: 'Vehicle',

@@ -1,5 +1,6 @@
 // سيارتي · My Car — Settings (st-). Same options as before, design-system UI.
 // Backup/restore/CSV/demo/wipe keep their data-act hooks and data format (handled in index.html).
+import { VERSION } from '../version.js';
 import { t, getLang, getThemePref, setTheme, setLang, esc, icon, iconTile, iconButton, button, field, segmented, listItem, openSheet, closeSheet, confirmDialog, toast } from '../ui.js';
 import { vehTitle, vehSub } from '../vehicle.js';
 
@@ -63,7 +64,8 @@ export function renderSettings(ctx) {
         ${install}
         <p class="mc-caption mc-muted st-note">${t('set.privacy')}</p>
       </div>
-    </div></div>`;
+    </div>
+    <footer class="st-about mc-caption mc-muted"><span>${t('set.devBy')}</span><span>${t('set.version')} <bdi class="mc-num" dir="ltr">${VERSION}</bdi></span></footer></div>`;
 }
 
 /* ---------- categories (rename keeps records + reminders in step, as before) ---------- */
